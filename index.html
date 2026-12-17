@@ -1,43 +1,162 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Пульт публикаций</title>
-<meta name="description" content="Программа для Windows: планирует посты нескольких брендов и сама выкладывает их в Instagram, Facebook, Threads и Telegram.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="description" content="Программа для Windows: планирует посты нескольких брендов и сама выкладывает одобренные в Instagram, Facebook, Threads и Telegram.">
+<meta name="theme-color" content="#dde4dc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315231d'/%3E%3Cpath d='M0 16h32' stroke='%23c43a22' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%232fbf71'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/sofia-x-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Порядок страницы: что это и скачать → живой Пульт → путь поста → сети → честные условия */
-:root{--ink:#172033;--mut:#566074;--line:#d6dbe4;--bg:#eceff4;--card:#fff;--acc:#24457a;--acch:#1b3660;--amber:#85490f;--f:"Golos Text","Segoe UI",system-ui,sans-serif;color-scheme:light}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f)}
-.w{max-width:1180px;margin:0 auto;padding:0 24px}a{color:var(--acc);text-underline-offset:3px}:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
-h1,h2{text-wrap:balance;letter-spacing:-.02em;margin:0;font-weight:700}h1{font-size:clamp(34px,5vw,56px);line-height:1.06;max-width:17ch}h2{font-size:clamp(25px,3vw,34px);line-height:1.15}p{margin:0;max-width:62ch}
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,360px);gap:32px 56px;align-items:end;padding:64px 0 36px}.top p{color:var(--mut)}
-.btn{display:inline-block;background:var(--acc);color:#fff;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:10px;margin:18px 0 8px}.btn:hover{background:var(--acch)}.sm{font-size:14.5px;color:var(--mut)}
-.demo{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 24px 60px -34px rgba(23,32,51,.5)}.demo iframe{display:block;width:100%;height:720px;border:0}
-.cap{padding:12px 0 0}section{padding:72px 0 0}
-ol{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line)}ol li{display:grid;grid-template-columns:minmax(160px,240px) minmax(0,1fr);gap:6px 32px;padding:18px 0;border-bottom:1px solid var(--line)}ol b{font-weight:700}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:40px 56px;margin-top:26px}h3{font-size:18px;margin:0 0 8px}.two p+p{margin-top:10px}
-footer{padding:72px 0 56px}footer .btn{margin-top:20px}
-@media(max-width:760px){.top{grid-template-columns:1fr;padding-top:40px}.demo iframe{height:600px}ol li{grid-template-columns:1fr}section{padding-top:56px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body><div class="w">
-<header class="top"><h1>Посты всех ваших брендов в одном окне</h1>
-<div><p>Пульт хранит план, проверяет посты и сам выкладывает одобренные в Instagram, Facebook, Threads и Telegram.</p>
-<a class="btn" href="Pult.zip" download>Скачать для Windows</a><p class="sm">17 МБ, Windows 10 или 11, без подписки</p></div></header>
-<div class="demo"><iframe src="demo.html" title="Демо Пульта с вымышленными брендами"></iframe></div>
-<p class="sm cap">Это работающее демо. Бренды вымышлены, наружу ничего не уходит. Откройте «План», поправьте подпись, одобрите пост. <a href="demo.html">Открыть на весь экран</a></p>
-<section><h2>Как пост доходит до сети</h2><ol>
-<li><b>Вы добавляете файлы</b><p>Фото, карусель или видео, подпись и время. Один пост можно сразу поставить в несколько сетей.</p></li>
-<li><b>Пульт проверяет</b><p>Длину подписи, размер кадра и длительность ролика под правила каждой сети. С грубой ошибкой одобрить пост нельзя.</p></li>
-<li><b>Вы одобряете</b><p>Без этого пост не выйдет. Общий выключатель останавливает все публикации сразу.</p></li>
-<li><b>Пост выходит в срок</b><p>Если связь оборвалась в момент отправки, Пульт попросит посмотреть вручную и не создаст дубль.</p></li></ol></section>
-<section><h2>Какие сети поддерживаются</h2><div class="two">
-<div><h3>Выкладывает сам</h3><p>Instagram, Facebook, Threads и Telegram-каналы. Видео в Threads пока вручную.</p></div>
-<div><h3>Готовит и напоминает</h3><p>TikTok, YouTube, LinkedIn, VK, Pinterest и ещё два десятка сетей. Файлы и текст лежат готовыми, выкладываете вы.</p></div>
-<div><h3>Комментарии</h3><p>Комментарии из Facebook и Instagram собираются в одном списке, отвечать можно прямо оттуда.</p></div></div></section>
-<section><h2>Что знать до установки</h2><div class="two">
-<div><h3>Компьютер должен быть включён</h3><p>Посты отправляет ваш компьютер. Если он был выключен, Пульт отметит пропущенное и попросит новое время.</p></div>
-<div><h3>Данные остаются у вас</h3><p>План, файлы и ключи лежат в папке программы. Ключи зашифрованы средствами Windows.</p></div>
-<div><h3>Для Facebook и Instagram нужен ключ Meta</h3><p>Его получают бесплатно на developers.facebook.com. Аккаунт Instagram должен быть профессиональным и связан со страницей Facebook.</p></div>
-<div><h3>Windows покажет предупреждение</h3><p>У программы нет платной подписи издателя. Список того, что она делает, есть в файле «ПРОЧТИ МЕНЯ».</p></div></div></section>
-<footer><h2>Распакуйте папку и откройте «Пульт»</h2><a class="btn" href="Pult.zip" download>Скачать для Windows</a></footer>
-</div></body></html>
+/* Мир страницы: диспетчерский пульт железной дороги. Линия = бренд, состав = пост, зелёный сигнал = одобрение человека. */
+@font-face{font-family:SX;src:url(fonts/sofia-x-cyrillic.woff2) format("woff2");font-weight:700 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:SX;src:url(fonts/sofia-x-latin.woff2) format("woff2");font-weight:700 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:SS;src:url(fonts/sofia-cyrillic.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:SS;src:url(fonts/sofia-latin.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+:root{--bg:#dde4dc;--tile:#cdd6cc;--plate:#eef2ec;--ink:#15231d;--mut:#465850;--dark:#15231d;--dark2:#22352c;--ondark:#e6eee6;--ondark2:#a9bdb0;
+--red:#c43a22;--blue:#1f5c9e;--green:#14774a;--lamp:#2fbf71;--amber:#f0b429;--x:SX,"Arial Narrow",sans-serif;--s:SS,"Segoe UI",sans-serif;--out:cubic-bezier(.16,1,.3,1);--head:68px;color-scheme:light}
+*,*:before,*:after{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + 20px);scrollbar-color:var(--green) var(--bg)}
+body{margin:0;color:var(--ink);font:18px/1.55 var(--s);background:var(--bg);overflow-x:clip}
+::selection{background:var(--green);color:#fff}:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.w{max-width:1240px;margin:0 auto;padding:0 28px}h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}ol,ul{list-style:none}
+h1,h2{font-family:var(--x);font-weight:900;letter-spacing:-.005em;text-wrap:balance}h1{font-size:clamp(50px,7.4vw,96px);line-height:.92}h2{font-size:clamp(40px,5vw,66px);line-height:.96}
+h3{font-size:21px;line-height:1.25;font-weight:750}p{max-width:62ch;text-wrap:pretty}a{color:var(--blue);text-underline-offset:4px;text-decoration-thickness:1px}.mut{color:var(--mut)}.sm{font-size:16px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 24px;border:0;border-radius:8px;background:var(--green);color:#fff;font:750 18px/1 var(--s);text-decoration:none;cursor:pointer;transition:background .2s,transform .35s var(--out)}
+.btn:hover{background:#0e5c38}.btn:active{transform:translateY(2px)}.btn svg{width:20px;height:20px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:30;background:#fff;padding:10px 14px}
+
+/* Меню — та же линия: разделы стоят на ней станциями, красный путь тянется за чтением */
+.head{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid #b9c5ba}
+.head .w{display:flex;align-items:center;gap:28px;height:var(--head)}.logo{display:flex;align-items:center;gap:10px;font:900 32px/1 var(--x);color:inherit;text-decoration:none}.logo svg{width:30px;height:30px}
+.nav{position:relative;display:flex;margin-left:auto;align-self:stretch}.nav a{position:relative;display:flex;align-items:center;padding:0 20px 14px;color:var(--ink);text-decoration:none;font-weight:600;font-size:17px;white-space:nowrap}
+.nav:before,.nav i{content:"";position:absolute;left:0;bottom:15px;height:4px;width:100%;background:#b3c0b5;border-radius:2px}.nav i{background:var(--red);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.nav a:after{content:"";position:absolute;z-index:1;left:50%;bottom:7px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--bg);border:3px solid #8fa094;transition:border-color .3s,background .3s}.nav a:hover{color:var(--red)}
+.nav a.past:after{border-color:var(--red)}.nav a[aria-current]:after{border-color:var(--red);background:var(--red)}
+.head .btn{min-height:44px;font-size:16px;padding:0 18px}.burger,.nav a.dl{display:none}
+
+.hero.w{padding-top:32px}.hero .top{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:28px 64px;align-items:end}.hero .top p{font-size:20px}.hero .top .btn{margin:22px 0 10px}
+.board{position:relative;margin-top:26px;background:var(--plate);border:1px solid #b3c0b5;border-radius:14px;box-shadow:0 30px 50px -38px rgba(21,35,29,.6);overflow:hidden}
+.board svg.map{background:linear-gradient(#dfe6de 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#dfe6de 1px,transparent 1px) 0 0/44px 44px;display:block;width:100%;height:auto;font-family:var(--s)}
+.map .t{font:700 19px var(--s);fill:var(--ink)}.map .q{font:500 16px var(--s);fill:var(--mut)}.map .q.ok{fill:var(--green);font-weight:700}.map .ln{fill:none;stroke-width:11;stroke-linecap:round;stroke-linejoin:round}.map .st{fill:var(--plate);stroke:var(--ink);stroke-width:5}
+.map .end{fill:var(--plate);stroke-width:6;transition:fill .5s}.map .lamp{transition:fill .25s,opacity .25s}.map .halo{opacity:0;transition:opacity .5s}.map.go .halo{opacity:.28}
+.ctl{display:flex;align-items:center;gap:20px;padding:18px 24px;background:var(--dark);color:var(--ondark)}.ctl p{flex:1}
+.lever{display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:0 24px 0 12px;border:0;border-radius:30px;background:var(--lamp);color:#08140d;font:800 19px/1 var(--s);cursor:pointer;transition:background .25s}
+.lever span{width:36px;height:36px;border-radius:50%;background:#08140d;display:grid;place-items:center}.lever span:before{content:"";width:16px;height:16px;border-radius:50%;background:var(--red);transition:background .25s}.lever:hover{background:#58d692}.lever[aria-disabled=true]{background:#8ba396;cursor:default}.go .lever span:before{background:var(--lamp)}.ctl :focus-visible,.demo :focus-visible{outline-color:var(--amber)}
+
+section.w{padding-top:128px;scroll-margin-top:-60px}
+/* Путь поста */
+.way{position:relative;margin-top:48px}.way>ol>li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:center;padding:34px 0 34px 76px}
+.way>ol>li:before{content:"";position:absolute;left:15px;top:0;bottom:0;width:10px;background:#b3c0b5}.way>ol>li:first-child:before{top:50%;border-radius:5px 5px 0 0}.way>ol>li:last-child:before{bottom:50%;border-radius:0 0 5px 5px}
+.way .run{position:absolute;left:15px;top:0;width:10px;height:var(--h,0px);background:var(--red);border-radius:5px;z-index:1}
+.way .dot{position:absolute;z-index:2;left:4px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:50%;background:var(--bg);border:6px solid #8fa094;transition:border-color .4s}.way .on .dot{border-color:var(--red)}.way .sig.on .dot{border-color:var(--green);background:var(--lamp)}
+.way h3{font:900 36px/1 var(--x);margin-bottom:10px}.pic{min-height:190px;display:flex;align-items:center}
+.fan{display:flex;padding-left:8px}.fan img{width:124px;height:155px;object-fit:cover;border-radius:6px;box-shadow:0 14px 24px -14px rgba(21,35,29,.7);transition:transform .9s var(--out)}.fan img+img{margin-left:-56px}.on .fan img:nth-child(1){transform:rotate(-5deg)}.on .fan img:nth-child(2){transform:translate(26px,-6px)}.on .fan img:nth-child(3){transform:translate(52px,4px) rotate(5deg)}
+.chk{width:100%;max-width:460px;font-variant-numeric:tabular-nums}.chk li{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #b3c0b5;font-size:17px}.chk b{margin-left:auto;font-weight:700;white-space:nowrap}.chk svg{width:24px;height:24px;flex:none}.chk .bad b{color:#a32a15}
+.mast{display:flex;align-items:center;gap:24px}.mast .box{display:grid;gap:12px;padding:16px;border-radius:40px;background:var(--dark)}.mast .box i{width:48px;height:48px;border-radius:50%;background:#33463c;transition:background .5s .15s}.mast .box i:first-child{background:var(--red)}.on .mast .box i:first-child{background:#4b2a22}.on .mast .box i:last-child{background:var(--lamp)}
+.tab{width:100%;max-width:460px;background:var(--dark);color:var(--ondark);border-radius:10px;padding:8px 20px;font-variant-numeric:tabular-nums}.tab li{display:grid;grid-template-columns:64px 1fr auto;gap:10px;padding:11px 0;font-size:17px}.tab li+li{border-top:1px solid #34493e}.tab b{color:var(--amber);font-weight:700}.tab span:last-child{color:#7fe0ab}.tab .wait{color:var(--ondark2)!important}
+
+/* Демо */
+.demo{margin-top:120px;padding:96px 0;background:var(--dark);color:var(--ondark)}.demo .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;align-items:end}.demo p{color:var(--ondark2)}.demo a{color:#9fe3bd}
+.scr{margin:40px 0 18px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 40px 60px -30px #000}.scr iframe{display:block;width:100%;height:min(760px,82vh);border:0}
+
+/* Сети */
+.nets{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px 72px;margin-top:44px}.nets h3{margin-bottom:6px}
+.auto li{display:grid;grid-template-columns:28px 1fr;gap:4px 14px;padding:18px 0;border-bottom:1px solid #b3c0b5}.auto li:before{content:"";width:26px;height:26px;margin-top:6px;border-radius:50%;background:var(--lamp);border:4px solid var(--green)}.auto b{font:900 36px/1 var(--x)}.auto span{grid-column:2;color:var(--mut)}
+.hand ul{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:18px;font-weight:600}.hand li{display:flex;align-items:center;gap:8px}.hand li:before{content:"";width:16px;height:16px;border-radius:50%;border:3px solid #8a6410}
+.talk{margin-top:40px;padding-top:28px;border-top:1px solid #b3c0b5}
+
+/* До установки */
+.know{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 72px;margin-top:44px}.know dt{font-size:21px;font-weight:750;line-height:1.25;margin-bottom:8px}.know dd{color:var(--mut);max-width:56ch}
+.fin{margin-top:120px;background:var(--green);color:#fff;padding:88px 0 72px}.fin ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 48px;margin:44px 0 40px;counter-reset:n}.fin li{position:relative;padding-top:38px;font-size:19px}.fin li:before{content:"";position:absolute;left:0;right:-48px;top:11px;height:6px;background:#fff}.fin li:last-child:before{right:auto;width:0}.fin li:after{content:"";position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--green);border:6px solid #fff}
+.fin .btn{background:#fff;color:#0e5c38}.fin .btn:hover{background:#dff3e7}.fin .sm{margin-top:12px}.fin :focus-visible{outline-color:#fff}
+
+@media(max-width:940px){
+.burger{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-left:auto;padding:0 14px;border:1px solid #8fa094;border-radius:8px;background:var(--plate);color:var(--ink);font:700 16px var(--s);cursor:pointer}.burger svg{width:20px;height:20px}
+.head .w{gap:12px}.head .w>.btn{display:none}
+.nav{display:none;position:absolute;left:0;right:0;top:calc(var(--head) + 1px);flex-direction:column;background:var(--bg);border-bottom:1px solid #b9c5ba;padding:10px 28px 22px;box-shadow:0 24px 30px -20px rgba(21,35,29,.5)}.nav.open{display:flex}
+.nav a{padding:0 0 0 36px;min-height:54px;font-size:20px}.nav:before,.nav i{left:37px;top:37px;bottom:49px;width:4px;height:auto}.nav i{display:none}.nav a:after{left:1px;top:50%;margin:-10px 0 0}.nav a.dl{display:flex}
+.hero .top,.demo .hd,.nets,.know{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){body{font-size:17px}.w{padding:0 20px}.hero.w{padding-top:36px}.hero .top p{font-size:18px}section.w{padding-top:92px;scroll-margin-top:-40px}.demo,.fin{margin-top:84px;padding:64px 0}
+.board{margin-top:28px}.map .t{font-size:17px}.map .q{font-size:15px}.ctl{flex-direction:column;align-items:stretch;padding:18px}.lever{justify-content:center}
+.way>ol>li{grid-template-columns:minmax(0,1fr);padding:26px 0 26px 56px}.way .dot{top:44px;left:4px}.way>ol>li:first-child:before{top:44px}.way>ol>li:last-child:before{bottom:calc(100% - 44px)}.pic{min-height:0}.fan img{width:92px;height:115px}.know{gap:30px}
+.fin ol{grid-template-columns:1fr;gap:0}.fin li{padding:0 0 26px 48px}.fin li:before{left:11px;right:auto;top:0;bottom:0;width:6px;height:auto}.fin li:last-child:before{display:none}.scr iframe{height:640px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important}}
+</style></head><body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="head"><div class="w"><a class="logo" href="#main" aria-label="Пульт, в начало"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15231d"/><path d="M0 16h32" stroke="#c43a22" stroke-width="4"/><circle cx="16" cy="16" r="7" fill="#2fbf71"/></svg>Пульт</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 14h14"/></svg><span>Меню</span></button>
+<nav class="nav" id="nav" aria-label="Разделы"><i></i><a href="#put">Путь поста</a><a href="#demo">Демо</a><a href="#seti">Сети</a><a href="#znat">До установки</a><a class="dl" href="#skachat">Скачать</a></nav>
+<a class="btn" href="Pult.zip" download>Скачать</a></div></header>
+<main id="main">
+<div class="hero w"><div class="top"><h1>Посты уходят, когда вы даёте зелёный</h1>
+<div><p>Пульт держит план всех ваших брендов в одном окне, проверяет посты и сам выкладывает одобренные в Instagram, Facebook, Threads и Telegram.</p>
+<a class="btn" href="Pult.zip" download><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10m-4-4 4 4 4-4M4 17h12"/></svg>Скачать для Windows</a><p class="sm mut">17 МБ, Windows 10 или 11, без подписки</p></div></div>
+<div class="board" id="board"><svg class="map" id="map" role="img" aria-label="Схема: посты двух брендов проходят план и проверку и ждут вашего одобрения перед отправкой в сети"></svg>
+<div class="ctl"><button class="lever" id="lever" type="button"><span></span><b>Дать зелёный</b></button><p id="say" aria-live="polite">Четыре поста проверены и стоят у сигнала. Без вас они не уйдут.</p></div></div></div>
+
+<section id="put" class="w"><h2>Как пост доходит до сети</h2><div class="way" id="way"><div class="run"></div><ol>
+<li><i class="dot"></i><div><h3>Вы добавляете файлы</h3><p class="mut">Фото, карусель или видео, подпись и время. Один пост можно сразу поставить в несколько сетей.</p></div><div class="pic"><div class="fan"><img src="demo/a.jpg" alt="" width="124" height="155"><img src="demo/b.jpg" alt="" width="124" height="155"><img src="demo/c.jpg" alt="" width="124" height="155"></div></div></li>
+<li><i class="dot"></i><div><h3>Пульт проверяет</h3><p class="mut">Длину подписи, размер кадра и длительность ролика под правила каждой сети. С грубой ошибкой одобрить пост нельзя.</p></div><div class="pic"><ul class="chk">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="#14774a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Подпись для Instagram<b>640 из 2 200</b></li>
+<li class="bad"><svg viewBox="0 0 24 24" fill="none" stroke="#a32a15" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Подпись для Threads<b>640 из 500</b></li></ul></div></li>
+<li class="sig"><i class="dot"></i><div><h3>Вы одобряете</h3><p class="mut">Без этого пост не выйдет. Общий выключатель останавливает все публикации сразу.</p></div><div class="pic"><div class="mast" aria-hidden="true"><div class="box"><i></i><i></i></div></div></div></li>
+<li><i class="dot"></i><div><h3>Пост выходит в срок</h3><p class="mut">Если связь оборвалась в момент отправки, Пульт попросит посмотреть вручную и не создаст дубль.</p></div><div class="pic"><ul class="tab"><li><b>12:00</b><span>Facebook</span><span>вышел</span></li><li><b>18:00</b><span>Instagram</span><span>вышел</span></li><li><b>19:00</b><span>Telegram</span><span class="wait">по плану</span></li></ul></div></li></ol></div></section>
+
+<div class="demo" id="demo"><div class="w"><div class="hd"><h2>Сядьте за пульт</h2><p>Это работающее демо с вымышленными брендами, наружу ничего не уходит. Откройте «План», поправьте подпись и одобрите пост.</p></div>
+<div class="scr"><iframe src="demo.html" loading="lazy" title="Демо Пульта с вымышленными брендами"></iframe></div><a href="demo.html">Открыть демо на весь экран</a></div></div>
+
+<section id="seti" class="w"><h2>Куда идут линии</h2><div class="nets"><div class="auto"><h3>Пульт выкладывает сам</h3><ul><li><b>Instagram</b><span>Нужен профессиональный аккаунт</span></li><li><b>Facebook</b><span>Публикации на вашей странице</span></li><li><b>Threads</b><span>Видео пока вручную</span></li><li><b>Telegram</b><span>Каналы, через вашего бота</span></li></ul></div>
+<div class="hand"><h3>Готовит, а выкладываете вы</h3><p class="mut">Файлы и текст лежат готовыми, в нужное время Пульт напомнит.</p><ul><li>TikTok</li><li>YouTube</li><li>LinkedIn</li><li>ВКонтакте</li><li>Pinterest</li><li>Дзен</li><li>Rutube</li><li>X</li><li>WhatsApp-канал</li><li>Одноклассники</li></ul><p class="mut sm" style="margin-top:14px">И ещё больше десятка площадок в списке программы.</p>
+<div class="talk"><h3>Комментарии едут обратно</h3><p class="mut">Комментарии из Facebook и Instagram собираются в одном списке, отвечать можно прямо оттуда.</p></div></div></div></section>
+
+<section id="znat" class="w"><h2>Что знать до установки</h2><dl class="know">
+<div><dt>Компьютер должен быть включён</dt><dd>Посты отправляет ваш компьютер. Если он был выключен, Пульт отметит пропущенное и попросит новое время.</dd></div>
+<div><dt>Данные остаются у вас</dt><dd>План, файлы и ключи лежат в папке программы. Ключи зашифрованы средствами Windows.</dd></div>
+<div><dt>Для Facebook и Instagram нужен ключ Meta</dt><dd>Его получают бесплатно на developers.facebook.com. Аккаунт Instagram должен быть связан со страницей Facebook.</dd></div>
+<div><dt>Windows покажет предупреждение</dt><dd>У программы нет платной подписи издателя. Список того, что она делает, есть в файле «ПРОЧТИ МЕНЯ».</dd></div></dl></section>
+
+<div class="fin" id="skachat"><div class="w"><h2>Три остановки до первого поста</h2><ol><li>Скачайте архив и распакуйте папку</li><li>Откройте «Пульт» и добавьте бренд</li><li>Поставьте первый пост в план</li></ol><a class="btn" href="Pult.zip" download>Скачать для Windows</a><p class="sm">17 МБ, Windows 10 или 11, без подписки</p></div></div>
+</main>
+<script>
+(()=>{const $=s=>document.querySelector(s),тихо=matchMedia('(prefers-reduced-motion:reduce)'),узко=matchMedia('(max-width:700px)');
+/* Схема: две раскладки, данные одни */
+const C={r:'#c43a22',b:'#1f5c9e'},СЕТИ=[['Instagram','r','18:00'],['Telegram','r','18:00'],['Facebook','b','12:00'],['Threads','b','19:00']],ФОТО=['a','c','b','d'];
+const шир={box:[1080,430,28],pre:{r:'M150 70H210L300 155H742',b:'M150 360H210L300 275H742'},post:['M742 155H800L890 60H960','M742 155H960','M742 275H960','M742 275H800L890 370H960'],end:[[966,60],[966,155],[966,275],[966,370]],ряд:[[665,155],[592,155],[665,275],[592,275]],
+ лист:(x,y)=>[x+24,y-4,x+24,y+18],ст:[[340,'План'],[470,'Проверка']],кап:x=>`<rect class="st" x="${x-13}" y="140" width="26" height="150" rx="13"/>`,под:(x,t)=>`<text class="t" x="${x}" y="322" text-anchor="middle">${t}</text>`,
+ бр:`<circle class="end" cx="144" cy="70" r="13" stroke="${C.r}"/><circle class="end" cx="144" cy="360" r="13" stroke="${C.b}"/><text class="t" x="118" y="76" text-anchor="end">Кофейня</text><text class="t" x="118" y="366" text-anchor="end">Студия</text>`,
+ сиг:[742,215,0],подсиг:'<text class="t" x="742" y="322" text-anchor="middle">Ваш сигнал</text>'};
+const узк={box:[360,640],pre:{r:'M60 60V84L110 134V392',b:'M300 60V84L250 134V392'},post:['M110 392V430L48 492V540','M110 392V430L135 455V540','M250 392V430L225 455V540','M250 392V430L312 492V540'],end:[[48,546],[135,546],[225,546],[312,546]],ряд:[[110,338],[110,278],[250,338],[250,278]],
+ лист:(x,y)=>[x,y+38,x,y+60],ст:[[158,'План'],[206,'Проверка']],кап:y=>`<rect class="st" x="97" y="${y-13}" width="166" height="26" rx="13"/>`,под:(y,t)=>`<text class="t" x="180" y="${y+6}" text-anchor="middle">${t}</text>`,
+ бр:`<circle class="end" cx="60" cy="54" r="12" stroke="${C.r}"/><circle class="end" cx="300" cy="54" r="12" stroke="${C.b}"/><text class="t" x="60" y="28" text-anchor="middle">Кофейня</text><text class="t" x="300" y="28" text-anchor="middle">Студия</text>`,
+ сиг:[180,392,1],подсиг:''};
+const map=$('#map'),lever=$('#lever'),say=$('#say'),board=$('#board');let Р,сост='стоп',ход=0;
+function рис(){ход++;Р=узко.matches?узк:шир;const[x,y,гор]=Р.сиг,w=гор?166:46,h=гор?46:166;map.classList.toggle('go',сост!=='стоп');
+ map.setAttribute('viewBox',`${Р.box[2]||0} 0 ${Р.box[0]} ${Р.box[1]}`);const зел=сост!=='стоп',г=гор?[[x-34,y],[x+34,y]]:[[x,y-34],[x,y+34]];
+ map.innerHTML=Object.entries(Р.pre).map(([k,d])=>`<path class="ln" d="${d}" stroke="${C[k]}"/>`).join('')+Р.post.map((d,i)=>`<path class="ln" id="p${i}" d="${d}" stroke="${C[СЕТИ[i][1]]}"/>`).join('')
+ +Р.ст.map(([a,t])=>Р.кап(a)+Р.под(a,t)).join('')+Р.бр
+ +Р.end.map(([a,b],i)=>{const l=Р.лист(a,b),an=узко.matches?'middle':'start';return`<circle class="end" id="e${i}" cx="${a}" cy="${b}" r="14" stroke="${C[СЕТИ[i][1]]}"/><text class="t" x="${l[0]}" y="${l[1]}" text-anchor="${an}">${СЕТИ[i][0]}</text><text class="q" id="q${i}" x="${l[2]}" y="${l[3]}" text-anchor="${an}">${узко.matches?'ждёт':'ждёт сигнала'}</text>`}).join('')
+ +`<circle class="halo" cx="${г[1][0]}" cy="${г[1][1]}" r="40" fill="#2fbf71"/><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="23" fill="#15231d"/><circle class="lamp" id="l0" cx="${г[0][0]}" cy="${г[0][1]}" r="15" fill="${зел?'#4b2a22':'#ff5a3c'}"/><circle class="lamp" id="l1" cx="${г[1][0]}" cy="${г[1][1]}" r="15" fill="${зел?'#2fbf71':'#33463c'}"/>${Р.подсиг}`
+ +ФОТО.map((f,i)=>`<g id="g${i}"><rect x="-24" y="-29" width="48" height="58" rx="5" fill="#fff" stroke="#15231d" stroke-width="2"/><image href="demo/${f}.jpg" x="-21" y="-26" width="42" height="52" preserveAspectRatio="xMidYMid slice"/></g>`).join('');
+ Р.ряд.forEach(([a,b],i)=>мест(i,a,b));if(сост==='ушли'||сост==='идут'){[0,1,2,3].forEach(приб);итог()}}
+const мест=(i,x,y,s=1,o=1)=>{const g=$('#g'+i);g.setAttribute('transform',`translate(${x} ${y}) scale(${s})`);g.setAttribute('opacity',o)};
+function приб(i){const[x,y]=Р.end[i];мест(i,x,y,.3,0);$('#e'+i).style.fill='#2fbf71';const q=$('#q'+i);q.textContent=узко.matches?СЕТИ[i][2]:'вышел в '+СЕТИ[i][2];q.classList.add('ok')}
+function итог(){сост='ушли';lever.removeAttribute('aria-disabled');lever.querySelector('b').textContent='Вернуть на красный';say.textContent='Посты ушли по своим сетям. В программе каждый выходит в назначенное время.'}
+function пуск(){сост='идут';lever.setAttribute('aria-disabled','true');board.classList.add('go');map.classList.add('go');$('#l0').setAttribute('fill','#4b2a22');$('#l1').setAttribute('fill','#2fbf71');say.textContent='Зелёный. Посты пошли.';
+ if(тихо.matches){[0,1,2,3].forEach(приб);итог();return}
+ const мой=++ход,t0=performance.now(),гот=new Set;const пути=[0,1,2,3].map(i=>$('#p'+i)),дл=пути.map(p=>p.getTotalLength());
+ (function шаг(t){if(мой!==ход)return;for(let i=0;i<4;i++){if(гот.has(i))continue;const[a,b]=Р.ряд[i],n=пути[i].getPointAtLength(0),до=Math.hypot(n.x-a,n.y-b),вс=до+дл[i],u=Math.min(1,Math.max(0,(t-t0-250-i%2*420-(i>1?160:0))/1900)),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,s=e*вс;
+  let x,y;if(s<до){const k=s/до;x=a+(n.x-a)*k;y=b+(n.y-b)*k}else{const p=пути[i].getPointAtLength(s-до);x=p.x;y=p.y}
+  if(u>=1){гот.add(i);приб(i)}else{const k=e>.93?(1-e)/.07:1;мест(i,x,y,.3+.7*k,Math.min(1,k*1.6))}}
+  if(гот.size<4)requestAnimationFrame(шаг);else итог()})(t0)}
+lever.onclick=()=>{if(сост==='идут')return;if(сост==='ушли'){сост='стоп';board.classList.remove('go');lever.querySelector('b').textContent='Дать зелёный';say.textContent='Четыре поста проверены и стоят у сигнала. Без вас они не уйдут.';рис()}else пуск()};
+рис();узко.addEventListener('change',рис);
+/* Меню */
+const nav=$('#nav'),бур=$('.burger'),откр=v=>{nav.classList.toggle('open',v);бур.setAttribute('aria-expanded',v);бур.querySelector('span').textContent=v?'Закрыть':'Меню'};
+бур.onclick=()=>откр(!nav.classList.contains('open'));nav.addEventListener('click',e=>{if(e.target.closest('a'))откр(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){откр(false);бур.focus()}});document.addEventListener('click',e=>{if(!e.target.closest('.head'))откр(false)});
+const ссыл=[...nav.querySelectorAll('a')],цели=ссыл.map(a=>$(a.getAttribute('href'))),way=$('#way'),run=$('.run'),шаги=[...way.querySelectorAll(':scope>ol>li')];let ждёт=0;
+function крут(){ждёт=0;const лин=innerHeight*.4,верх=цели.map(c=>c.getBoundingClientRect().top-лин),конец=innerHeight+scrollY>=document.documentElement.scrollHeight-4;let k=верх.filter(v=>v<=0).length-1;if(конец)k=цели.length-1;
+ const n=цели.length;let p=0;if(k<0){const всё=цели[0].offsetTop-лин;p=Math.max(0,Math.min(1,scrollY/всё))*.5}else if(k>=n-1)p=n-.5;else p=k+.5+Math.min(1,-верх[k]/(верх[k+1]-верх[k]));
+ const ш=ссыл.map(a=>a.offsetWidth),всего=ш.reduce((a,b)=>a+b,0)||1;let px=0;for(let i=0;i<n;i++)px+=ш[i]*Math.max(0,Math.min(1,p-i));nav.style.setProperty('--p',p>=n-.5?1:px/всего);
+ ссыл.forEach((a,i)=>{a.classList.toggle('past',i<=k);i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+ const r=way.getBoundingClientRect(),т=li=>{const d=li.querySelector('.dot').getBoundingClientRect();return d.top+d.height/2-r.top},a=т(шаги[0]),z=т(шаги.at(-1)),h=тихо.matches?z:Math.max(a,Math.min(z,innerHeight*.62-r.top));run.style.top=a+'px';run.style.setProperty('--h',h-a+'px');шаги.forEach(li=>li.classList.toggle('on',тихо.matches||h>=т(li)-2&&innerHeight*.62-r.top>=т(li)-2))}
+const зови=()=>{if(!ждёт)ждёт=requestAnimationFrame(крут)};addEventListener('scroll',зови,{passive:true});addEventListener('resize',зови);addEventListener('load',крут);крут()})();
+</script></body></html>
