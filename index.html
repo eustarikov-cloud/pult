@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пульт публикаций</title>
+<meta name="description" content="Программа для Windows: планирует посты нескольких брендов и сама выкладывает их в Instagram, Facebook, Threads и Telegram.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Порядок страницы: что это и скачать → живой Пульт → путь поста → сети → честные условия */
+:root{--ink:#172033;--mut:#566074;--line:#d6dbe4;--bg:#eceff4;--card:#fff;--acc:#24457a;--acch:#1b3660;--amber:#85490f;--f:"Golos Text","Segoe UI",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f)}
+.w{max-width:1180px;margin:0 auto;padding:0 24px}a{color:var(--acc);text-underline-offset:3px}:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+h1,h2{text-wrap:balance;letter-spacing:-.02em;margin:0;font-weight:700}h1{font-size:clamp(34px,5vw,56px);line-height:1.06;max-width:17ch}h2{font-size:clamp(25px,3vw,34px);line-height:1.15}p{margin:0;max-width:62ch}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,360px);gap:32px 56px;align-items:end;padding:64px 0 36px}.top p{color:var(--mut)}
+.btn{display:inline-block;background:var(--acc);color:#fff;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:10px;margin:18px 0 8px}.btn:hover{background:var(--acch)}.sm{font-size:14.5px;color:var(--mut)}
+.demo{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 24px 60px -34px rgba(23,32,51,.5)}.demo iframe{display:block;width:100%;height:720px;border:0}
+.cap{padding:12px 0 0}section{padding:72px 0 0}
+ol{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line)}ol li{display:grid;grid-template-columns:minmax(160px,240px) minmax(0,1fr);gap:6px 32px;padding:18px 0;border-bottom:1px solid var(--line)}ol b{font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:40px 56px;margin-top:26px}h3{font-size:18px;margin:0 0 8px}.two p+p{margin-top:10px}
+footer{padding:72px 0 56px}footer .btn{margin-top:20px}
+@media(max-width:760px){.top{grid-template-columns:1fr;padding-top:40px}.demo iframe{height:600px}ol li{grid-template-columns:1fr}section{padding-top:56px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><div class="w">
+<header class="top"><h1>Посты всех ваших брендов в одном окне</h1>
+<div><p>Пульт хранит план, проверяет посты и сам выкладывает одобренные в Instagram, Facebook, Threads и Telegram.</p>
+<a class="btn" href="Pult.zip" download>Скачать для Windows</a><p class="sm">17 МБ, Windows 10 или 11, без подписки</p></div></header>
+<div class="demo"><iframe src="demo.html" title="Демо Пульта с вымышленными брендами"></iframe></div>
+<p class="sm cap">Это работающее демо. Бренды вымышлены, наружу ничего не уходит. Откройте «План», поправьте подпись, одобрите пост. <a href="demo.html">Открыть на весь экран</a></p>
+<section><h2>Как пост доходит до сети</h2><ol>
+<li><b>Вы добавляете файлы</b><p>Фото, карусель или видео, подпись и время. Один пост можно сразу поставить в несколько сетей.</p></li>
+<li><b>Пульт проверяет</b><p>Длину подписи, размер кадра и длительность ролика под правила каждой сети. С грубой ошибкой одобрить пост нельзя.</p></li>
+<li><b>Вы одобряете</b><p>Без этого пост не выйдет. Общий выключатель останавливает все публикации сразу.</p></li>
+<li><b>Пост выходит в срок</b><p>Если связь оборвалась в момент отправки, Пульт попросит посмотреть вручную и не создаст дубль.</p></li></ol></section>
+<section><h2>Какие сети поддерживаются</h2><div class="two">
+<div><h3>Выкладывает сам</h3><p>Instagram, Facebook, Threads и Telegram-каналы. Видео в Threads пока вручную.</p></div>
+<div><h3>Готовит и напоминает</h3><p>TikTok, YouTube, LinkedIn, VK, Pinterest и ещё два десятка сетей. Файлы и текст лежат готовыми, выкладываете вы.</p></div>
+<div><h3>Комментарии</h3><p>Комментарии из Facebook и Instagram собираются в одном списке, отвечать можно прямо оттуда.</p></div></div></section>
+<section><h2>Что знать до установки</h2><div class="two">
+<div><h3>Компьютер должен быть включён</h3><p>Посты отправляет ваш компьютер. Если он был выключен, Пульт отметит пропущенное и попросит новое время.</p></div>
+<div><h3>Данные остаются у вас</h3><p>План, файлы и ключи лежат в папке программы. Ключи зашифрованы средствами Windows.</p></div>
+<div><h3>Для Facebook и Instagram нужен ключ Meta</h3><p>Его получают бесплатно на developers.facebook.com. Аккаунт Instagram должен быть профессиональным и связан со страницей Facebook.</p></div>
+<div><h3>Windows покажет предупреждение</h3><p>У программы нет платной подписи издателя. Список того, что она делает, есть в файле «ПРОЧТИ МЕНЯ».</p></div></div></section>
+<footer><h2>Распакуйте папку и откройте «Пульт»</h2><a class="btn" href="Pult.zip" download>Скачать для Windows</a></footer>
+</div></body></html>
